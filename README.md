@@ -119,3 +119,29 @@
 <p align="center">
   <img src="赞助码.jpeg" alt="打赏二维码" width="420" />
 </p>
+
+
+## Pagination
+
+All list endpoints support cursor-based pagination.
+
+### Request
+```http
+GET /api/v1/items?limit=20&cursor=eyJpZCI6IjQyIn0
+```
+
+### Response
+```json
+{
+  "items": [...],
+  "nextCursor": "eyJpZCI6IjYyIn0",
+  "hasMore": true
+}
+```
+
+### Rules
+- `limit`: 1–100, default 20
+- `cursor`: opaque string — do not parse
+- Iterate while `hasMore: true`, passing `nextCursor` as next request's `cursor`
+
+Offset pagination is **deprecated** — use cursor.
